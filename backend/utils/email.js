@@ -17,9 +17,9 @@ function getTransport() {
   return transporter;
 }
 
-const FROM = process.env.EMAIL_FROM || "ZedHitUp <noreply@zedhitup.zm>";
-const ADMIN = process.env.ADMIN_EMAIL || "admin@zedhitup.zm";
-const SITE = process.env.SITE_URL || "https://zedhitup.zm";
+const FROM = process.env.EMAIL_FROM || "ZedHitUp <noreply@zedhitup.netlify.app>";
+const ADMIN = process.env.ADMIN_EMAIL || "zedhitup.zm@gmail.com";
+const SITE = process.env.SITE_URL || "https://zedhitup.netlify.app";
 
 async function sendEmail(to, subject, html) {
   if (!process.env.SMTP_USER) {
@@ -54,7 +54,7 @@ const base = (body) => `
 async function sendWelcomeEmail({ name, email, type }) {
   const typeLabel = { listener: "Listener", artist: "Artist", label: "Label" }[type] || type;
   await sendEmail(email, "Welcome to ZedHitUp! 🎵", base(`
-    <p>Hi <strong>${name}</strong>,</p>
+    <p>Yoh <strong>${name}</strong>,</p>
     <p>Welcome to <strong>ZedHitUp</strong> — Zambia's home for music! Your <strong>${typeLabel}</strong> account is now active.</p>
     ${type === "artist" ? "<p>Start uploading your music and build your fanbase. The stage is yours! 🎤</p>" : ""}
     ${type === "listener" ? "<p>Discover and download the latest Zambian hits. Follow your favourite artists! 🎧</p>" : ""}
