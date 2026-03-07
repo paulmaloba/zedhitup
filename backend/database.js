@@ -44,6 +44,49 @@ class DB {
 
 const db = new DB(DB_PATH);
 
+// database.js — SQLite schema, migrations, and seed data
+// Uses better-sqlite3 — works on Node 18, 20, 22
+// const Database = require("better-sqlite3");
+// const path = require("path");
+// const fs = require("fs");
+// const bcrypt = require("bcryptjs");
+// const { v4: uuidv4 } = require("uuid");
+// require("dotenv").config();
+
+// const DB_PATH = process.env.DB_PATH || "./data/zedhitup.db";
+// const DB_DIR = path.dirname(DB_PATH);
+
+// if (!fs.existsSync(DB_DIR)) fs.mkdirSync(DB_DIR, { recursive: true });
+
+// class DB {
+//   constructor(filePath) {
+//     this._db = new Database(filePath);
+//     this._db.pragma("journal_mode = WAL");
+//     this._db.pragma("foreign_keys = ON");
+//   }
+
+//   exec(sql) {
+//     this._db.exec(sql);
+//     return this;
+//   }
+
+//   prepare(sql) {
+//     const stmt = this._db.prepare(sql);
+//     return {
+//       run:  (...args) => stmt.run(...this._flatten(args)),
+//       get:  (...args) => stmt.get(...this._flatten(args)) ?? null,
+//       all:  (...args) => stmt.all(...this._flatten(args)),
+//     };
+//   }
+
+//   _flatten(args) {
+//     if (args.length === 1 && Array.isArray(args[0])) return args[0];
+//     return args;
+//   }
+// }
+
+// const db = new DB(DB_PATH);
+
 // ─── SCHEMA ────────────────────────────────────────────────────────────────────
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
