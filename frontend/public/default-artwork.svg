@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13120C"/>
+      <stop offset="100%" stop-color="#08080A"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0D070"/>
+      <stop offset="45%" stop-color="#C8A84B"/>
+      <stop offset="100%" stop-color="#906820"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8C560"/>
+      <stop offset="100%" stop-color="#A07830"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8A84B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C8A84B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="500" height="500" fill="url(#bg1)"/>
+
+  <!-- Subtle radial glow in center -->
+  <circle cx="250" cy="250" r="220" fill="url(#glow1)"/>
+
+  <!-- Outer decorative ring -->
+  <circle cx="250" cy="250" r="210" stroke="#C8A84B" stroke-width="0.8" stroke-opacity="0.2" fill="none"/>
+  <circle cx="250" cy="250" r="200" stroke="#C8A84B" stroke-width="0.4" stroke-opacity="0.12" fill="none"/>
+
+  <!-- Sound wave arcs — left side -->
+  <path d="M 155 190 Q 120 250 155 310" stroke="url(#gold1)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M 135 168 Q 88 250 135 332" stroke="url(#gold1)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.32"/>
+  <path d="M 115 148 Q 56 250 115 352" stroke="url(#gold1)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.18"/>
+
+  <!-- Sound wave arcs — right side -->
+  <path d="M 345 190 Q 380 250 345 310" stroke="url(#gold2)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M 365 168 Q 412 250 365 332" stroke="url(#gold2)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.32"/>
+  <path d="M 385 148 Q 444 250 385 352" stroke="url(#gold2)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.18"/>
+
+  <!-- Central Z letterform — large, geometric -->
+  <!-- Top bar -->
+  <rect x="158" y="168" width="184" height="30" rx="15" fill="url(#gold1)" filter="url(#softglow)"/>
+  <!-- Diagonal slash -->
+  <polygon points="334,198 168,302 200,302 342,198" fill="url(#gold1)" opacity="0.92"/>
+  <!-- Bottom bar -->
+  <rect x="158" y="302" width="184" height="30" rx="15" fill="url(#gold1)" filter="url(#softglow)"/>
+
+  <!-- Music note — top right of Z -->
+  <circle cx="352" cy="152" r="10" fill="#C8A84B" opacity="0.7"/>
+  <line x1="362" y1="152" x2="362" y2="122" stroke="#C8A84B" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+  <line x1="362" y1="122" x2="380" y2="128" stroke="#C8A84B" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Small dot accents at corners -->
+  <circle cx="120" cy="110" r="3" fill="#C8A84B" opacity="0.25"/>
+  <circle cx="380" cy="110" r="3" fill="#C8A84B" opacity="0.25"/>
+  <circle cx="120" cy="390" r="3" fill="#C8A84B" opacity="0.25"/>
+  <circle cx="380" cy="390" r="3" fill="#C8A84B" opacity="0.25"/>
+
+  <!-- Corner bracket decorations -->
+  <path d="M 30 30 L 30 60 M 30 30 L 60 30" stroke="#C8A84B" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 470 30 L 470 60 M 470 30 L 440 30" stroke="#C8A84B" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 30 470 L 30 440 M 30 470 L 60 470" stroke="#C8A84B" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 470 470 L 470 440 M 470 470 L 440 470" stroke="#C8A84B" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- ZedHitUp wordmark at bottom -->
+  <text x="250" y="430" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" letter-spacing="2" fill="#C8A84B" text-anchor="middle" opacity="0.9" filter="url(#softglow)">ZedHitUp</text>
+  <text x="250" y="452" font-family="Arial, sans-serif" font-size="10" font-weight="400" letter-spacing="4" fill="#6A6A72" text-anchor="middle">ZAMBIA'S MUSIC PLATFORM</text>
+</svg>

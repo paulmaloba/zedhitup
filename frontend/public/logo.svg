@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" fill="none">
+  <defs>
+    <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C56A"/>
+      <stop offset="50%" stop-color="#C8A84B"/>
+      <stop offset="100%" stop-color="#A07830"/>
+    </linearGradient>
+    <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1810"/>
+      <stop offset="100%" stop-color="#0C0C0E"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Icon mark: square with Z letterform -->
+  <rect x="4" y="4" width="72" height="72" rx="14" fill="url(#bgG)"/>
+  <rect x="4" y="4" width="72" height="72" rx="14" fill="none" stroke="url(#goldG)" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Z letterform built from geometric bars -->
+  <!-- Top bar -->
+  <rect x="18" y="19" width="44" height="7" rx="3.5" fill="url(#goldG)" filter="url(#glow)"/>
+  <!-- Diagonal slash -->
+  <polygon points="58,26 18,53 24,53 62,26" fill="url(#goldG)" opacity="0.95"/>
+  <!-- Bottom bar -->
+  <rect x="18" y="53" width="44" height="7" rx="3.5" fill="url(#goldG)" filter="url(#glow)"/>
+
+  <!-- Sound wave dots on right side of icon -->
+  <circle cx="68" cy="34" r="2" fill="#C8A84B" opacity="0.5"/>
+  <circle cx="68" cy="40" r="2.5" fill="#C8A84B" opacity="0.7"/>
+  <circle cx="68" cy="46" r="2" fill="#C8A84B" opacity="0.5"/>
+
+  <!-- Music note accent (small, top right of icon) -->
+  <circle cx="57" cy="15" r="3" fill="#C8A84B" opacity="0.35"/>
+  <line x1="60" y1="15" x2="60" y2="9" stroke="#C8A84B" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Wordmark: ZedHitUp -->
+  <text x="90" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="1" fill="url(#goldG)" filter="url(#glow)">ZedHitUp</text>
+
+  <!-- Tagline -->
+  <text x="91" y="56" font-family="'Arial Narrow', Arial, sans-serif" font-size="9.5" font-weight="400" letter-spacing="3.5" fill="#7A7A85">ZAMBIA'S MUSIC PLATFORM</text>
+
+  <!-- Thin gold underline accent under wordmark -->
+  <line x1="90" y1="61" x2="232" y2="61" stroke="url(#goldG)" stroke-width="0.75" opacity="0.4"/>
+</svg>
