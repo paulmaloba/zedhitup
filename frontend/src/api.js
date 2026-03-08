@@ -2,6 +2,16 @@
 
 const BASE = import.meta.env.VITE_API_URL || "/api";
 
+// Derive the uploads base from the API URL
+// e.g. https://xxx.railway.app/api  →  https://xxx.railway.app
+const UPLOADS_BASE = BASE.replace(/\/api$/, "");
+
+export function mediaUrl(path) {
+  if (!path) return null;
+  if (path.startsWith("http")) return path;          // already absolute
+  return `${UPLOADS_BASE}${path}`;                   // prepend Railway origin
+}
+
 function getToken() {
   return localStorage.getItem("zhtoken");
 }
