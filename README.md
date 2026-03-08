@@ -1,10 +1,11 @@
 # 🎵 ZedHitUp — Zambia's Music Platform
+https://zedhitup.netlify.app
 
 > Upload, discover, and download the best Zambian upcoming music. Built for rising artists, and record labels. Making Music Distribution EASY
 
 ---
 
-## 🚀 Quick Start (Testing — Ready in ~10 Minutes)
+##  Quick Start (Testing)
 
 ### Prerequisites
 - **Node.js 18+** — [nodejs.org](https://nodejs.org)
@@ -238,7 +239,7 @@ zedhitup/
 
 ---
 
-## 🎯 Features Checklist
+##  Features Checklist
 
 - [x] **3 account types** — Listener, Artist, Label
 - [x] **Label approval via email** — admin must approve Label registrations
