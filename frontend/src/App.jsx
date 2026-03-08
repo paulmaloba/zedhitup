@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { auth, songs as songsApi, users as usersApi, posts as postsApi, labels as labelsApi, notifications as notifsApi, playlists as playlistsApi, whatsappShare } from "./api.js";
+import { auth, songs as songsApi, users as usersApi, posts as postsApi, labels as labelsApi, notifications as notifsApi, playlists as playlistsApi, whatsappShare, mediaUrl } from "./api.js";
 
 /* ─── Fonts ─── */
 const fl = document.createElement("link");
@@ -306,7 +306,7 @@ const Av = ({ user, size = 36 }) => {
   if (user.profile_pic) {
     return (
       <div className="avatar" style={{ width: size, height: size }}>
-        <img src={user.profile_pic} alt={user.name} />
+        <img src={mediaUrl(user.profile_pic)} alt={user.name} />
       </div>
     );
   }
@@ -349,7 +349,7 @@ function ProfilePicAvatar({ user, isOwner, onUploaded }) {
   };
 
   const avatarContent = user.profile_pic
-    ? <img src={user.profile_pic} alt={user.name} style={{ width:"100%", height:"100%", objectFit:"cover" }} />
+    ? <img src={mediaUrl(user.profile_pic)} alt={user.name} style={{ width:"100%", height:"100%", objectFit:"cover" }} />
     : <span style={{ fontFamily:"var(--font-b)", fontSize:32, color }}>{user.name?.charAt(0)}</span>;
 
   return (
@@ -393,8 +393,7 @@ function MiniPlayer({ song, playing, onToggle, onPrev, onNext }) {
     if (!song?.audioPath) return;
     if (!audioRef.current) audioRef.current = new Audio();
     const a = audioRef.current;
-    const SITE = window.location.origin;
-    a.src = song.audioPath.startsWith("http") ? song.audioPath : SITE + song.audioPath;
+    a.src = mediaUrl(song.audioPath);
     a.volume = vol / 100;
     if (playing) a.play().catch(() => {});
     else a.pause();
@@ -411,7 +410,7 @@ function MiniPlayer({ song, playing, onToggle, onPrev, onNext }) {
   return (
     <div className="mini-player">
       <div className="player-art">
-        {song.artworkPath ? <img src={song.artworkPath} alt="" /> : <img src="/default-artwork.svg" alt="ZedHitUp" style={{width:"100%",height:"100%",objectFit:"cover",opacity:0.9}} />}
+        {song.artworkPath ? <img src={mediaUrl(song.artworkPath)} alt="" /> : <img src="/default-artwork.svg" alt="ZedHitUp" style={{width:"100%",height:"100%",objectFit:"cover",opacity:0.9}} />}
       </div>
       <div className="player-info">
         <div className="player-title">{song.title}</div>
@@ -448,7 +447,7 @@ function SongCard({ song, onPlay, currentUser, onArtistClick, onLike, onDownload
       <div className="song-art" onClick={() => onPlay(song)}>
         {song.trending && <span className="trending-badge">🔥 Hot</span>}
         {!song.trending && isNew && <span className="new-badge">New</span>}
-        {song.artworkPath ? <img src={song.artworkPath} alt={song.title} /> : <div className="song-art-default"><img src="/default-artwork.svg" alt="ZedHitUp" style={{width:"70%",height:"70%",objectFit:"contain",opacity:0.85}} /></div>}
+        {song.artworkPath ? <img src={mediaUrl(song.artworkPath)} alt={song.title} /> : <div className="song-art-default"><img src="/default-artwork.svg" alt="ZedHitUp" style={{width:"70%",height:"70%",objectFit:"contain",opacity:0.85}} /></div>}
         <div className="play-overlay"><div className="play-btn-big"><Icon n="play" size={18} /></div></div>
       </div>
       <div className="song-info">
@@ -488,8 +487,8 @@ function PostCard({ post, currentUser, onLike, onProfileClick }) {
       {post.mediaPath && (
         <div style={{ marginBottom: 12, borderRadius: 8, overflow: "hidden" }}>
           {post.mediaPath.match(/\.(mp4|webm)$/i)
-            ? <video src={post.mediaPath} controls style={{ width: "100%", maxHeight: 200, objectFit: "cover" }} />
-            : <img src={post.mediaPath} alt="" style={{ width: "100%", maxHeight: 200, objectFit: "cover" }} />}
+            ? <video src={mediaUrl(post.mediaPath)} controls style={{ width: "100%", maxHeight: 200, objectFit: "cover" }} />
+            : <img src={mediaUrl(post.mediaPath)} alt="" style={{ width: "100%", maxHeight: 200, objectFit: "cover" }} />}
         </div>
       )}
       <div className="post-content">{post.content}</div>
@@ -1091,7 +1090,16 @@ function AuthScreen({ onLogin }) {
             {loading ? <><div className="spinner" style={{ width: 16, height: 16 }} />{tab==="login"?"Signing in...":"Creating..."}</> : (tab==="login"?"Sign In":"Create Account")}
           </button>
 
-          {/* demo accounts here */}
+          {tab === "login" && (
+            <div style={{ marginTop: 16, padding: 12, background: "var(--bg)", borderRadius: 8, fontSize: 12, color: "var(--muted)" }}>
+              <div style={{ fontWeight: 600, marginBottom: 6 }}>Demo Accounts (all passwords: demo)</div>
+              {[["yomaps@zed.com","Artist"],["slapdee@zed.com","Artist"],["cactus@zed.com","Label"],["mwenya@zed.com","Listener"]].map(([e,t]) => (
+                <div key={e} style={{ display:"flex",justifyContent:"space-between",padding:"3px 0",cursor:"pointer" }} onClick={() => { upd("email",e); upd("password","demo"); }}>
+                  <span style={{ color: "var(--gold)" }}>{e}</span><span className={`badge badge-${t.toLowerCase()}`}>{t}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
